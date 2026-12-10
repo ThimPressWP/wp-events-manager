@@ -2,40 +2,40 @@
 # This file is distributed under the same license as the WP Events Manager plugin.
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-10T04:05:45+00:00\n"
 "Project-Id-Version: WP Events Manager 2.2.6-beta-1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-events-manager\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-03T08:34:31+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wp-events-manager\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: wp-events-manager.php
+#: wp-events-manager.php:3
 msgid "WP Events Manager"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: wp-events-manager.php
+#: wp-events-manager.php:4
 msgid "http://thimpress.com/"
 msgstr ""
 
 #. Description of the plugin
-#: wp-events-manager.php
+#: wp-events-manager.php:5
 msgid "A complete plugin for Events management and online booking system"
 msgstr ""
 
 #. Author of the plugin
-#: wp-events-manager.php
+#: wp-events-manager.php:6
 msgid "ThimPress"
 msgstr ""
 
 #. Author URI of the plugin
-#: wp-events-manager.php
+#: wp-events-manager.php:10
 msgid "http://thimpress.com"
 msgstr ""
 
@@ -284,7 +284,7 @@ msgstr ""
 
 #: inc/Admin/SettingsManager.php:163
 #: inc/Admin/SettingsManager.php:184
-#: inc/Admin/Users.php:452
+#: inc/Admin/Users.php:377
 msgid "Permission denied."
 msgstr ""
 
@@ -304,36 +304,36 @@ msgstr ""
 msgid "users"
 msgstr ""
 
-#: inc/Admin/Users.php:211
+#: inc/Admin/Users.php:136
 msgid "View"
 msgstr ""
 
-#: inc/Admin/Users.php:226
+#: inc/Admin/Users.php:151
 msgid "No users found."
 msgstr ""
 
-#: inc/Admin/Users.php:276
+#: inc/Admin/Users.php:201
 #: templates/shortcodes/form-login.php:24
 #: templates/shortcodes/form-register.php:24
 msgid "Username"
 msgstr ""
 
-#: inc/Admin/Users.php:277
+#: inc/Admin/Users.php:202
 #: templates/emails/register-admin-event.php:48
 msgid "Name"
 msgstr ""
 
-#: inc/Admin/Users.php:278
+#: inc/Admin/Users.php:203
 #: templates/shortcodes/form-register.php:29
 msgid "Email"
 msgstr ""
 
-#: inc/Admin/Users.php:279
+#: inc/Admin/Users.php:204
 #: inc/class-wpems-gdpr.php:115
 msgid "Event Booking"
 msgstr ""
 
-#: inc/Admin/Users.php:459
+#: inc/Admin/Users.php:384
 msgid "Event Users"
 msgstr ""
 
@@ -992,30 +992,30 @@ msgstr ""
 msgid "You have logged in"
 msgstr ""
 
-#: inc/Databases/DataBase.php:192
-#: inc/Databases/DataBase.php:215
+#: inc/Databases/DataBase.php:190
+#: inc/Databases/DataBase.php:213
 msgid "You do not have permission."
 msgstr ""
 
-#: inc/Databases/DataBase.php:490
-#: inc/Databases/DataBase.php:538
+#: inc/Databases/DataBase.php:488
+#: inc/Databases/DataBase.php:536
 msgid "Data must be an array."
 msgstr ""
 
-#: inc/Databases/DataBase.php:494
-#: inc/Databases/DataBase.php:534
+#: inc/Databases/DataBase.php:492
+#: inc/Databases/DataBase.php:532
 msgid "Filter must define all fields."
 msgstr ""
 
-#: inc/Databases/DataBase.php:498
+#: inc/Databases/DataBase.php:496
 msgid "Table name is required."
 msgstr ""
 
-#: inc/Databases/DataBase.php:502
+#: inc/Databases/DataBase.php:500
 msgid "Key auto increment is required."
 msgstr ""
 
-#: inc/Databases/DataBase.php:542
+#: inc/Databases/DataBase.php:540
 msgid "Invalid update arguments."
 msgstr ""
 
@@ -1120,43 +1120,43 @@ msgstr ""
 msgid "Protected"
 msgstr ""
 
-#: inc/widgets/WidgetCountdown.php:13
+#: inc/Widgets/WidgetCountdown.php:13
 msgid "WP Event Countdown"
 msgstr ""
 
-#: inc/widgets/WidgetCountdown.php:14
+#: inc/Widgets/WidgetCountdown.php:14
 msgid "Countdown timer for event"
 msgstr ""
 
-#: inc/widgets/WidgetCountdown.php:56
+#: inc/Widgets/WidgetCountdown.php:56
 msgid "Title:"
 msgstr ""
 
-#: inc/widgets/WidgetCountdown.php:60
+#: inc/Widgets/WidgetCountdown.php:60
 msgid "Carousel Slide:"
 msgstr ""
 
-#: inc/widgets/WidgetCountdown.php:64
+#: inc/Widgets/WidgetCountdown.php:64
 msgid "Navigation:"
 msgstr ""
 
-#: inc/widgets/WidgetCountdown.php:68
+#: inc/Widgets/WidgetCountdown.php:68
 msgid "Pagination:"
 msgstr ""
 
-#: inc/widgets/WidgetCountdown.php:72
+#: inc/Widgets/WidgetCountdown.php:72
 msgid "Events:"
 msgstr ""
 
-#: inc/widgets/WidgetCountdown.php:91
+#: inc/Widgets/WidgetCountdown.php:91
 msgid "Upcoming"
 msgstr ""
 
-#: inc/widgets/WidgetCountdown.php:92
+#: inc/Widgets/WidgetCountdown.php:92
 msgid "Happening"
 msgstr ""
 
-#: inc/widgets/WidgetCountdown.php:93
+#: inc/Widgets/WidgetCountdown.php:93
 msgid "Expired"
 msgstr ""
 
