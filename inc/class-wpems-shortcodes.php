@@ -212,8 +212,8 @@ class WPEMS_Shortcodes {
 		$atts = wp_parse_args(
 			$atts,
 			array(
-				'key'   => isset( $_REQUEST['key'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['key'] ) ) : '',
-				'login' => isset( $_REQUEST['login'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['login'] ) ) : '',
+				'key'   => isset( $_REQUEST['key'] ) ? wpems_sanitize_echo_value( wp_unslash( $_REQUEST['key'] ) ) : '',
+				'login' => isset( $_REQUEST['login'] ) ? wpems_sanitize_echo_value( wp_unslash( $_REQUEST['login'] ) ) : '',
 			)
 		);
 

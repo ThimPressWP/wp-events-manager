@@ -108,7 +108,7 @@ abstract class AbstractShortcode {
 			return sanitize_email( $value );
 		}
 
-		return sanitize_text_field( $value );
+		return wpems_sanitize_echo_value( $value );
 	}
 
 	/**

@@ -27,7 +27,7 @@ $checkemail  = isset( $_REQUEST['checkemail'] ) ? sanitize_text_field( wp_unslas
 		</p>
 		<p class="form-row required">
 			<label for="user_login" ><?php _e( 'Username or Email:', 'wp-events-manager' ); ?>
-				<input type="text" name="user_login" id="user_login" class="input" value="<?php echo esc_attr( ! empty( $_POST['user_login'] ) ? sanitize_text_field( wp_unslash( $_POST['user_login'] ) ) : '' ); ?>" size="20" /></label>
+				<input type="text" name="user_login" id="user_login" class="input" value="<?php echo esc_attr( ! empty( $_POST['user_login'] ) ? wpems_sanitize_echo_value( wp_unslash( $_POST['user_login'] ) ) : '' ); ?>" size="20" /></label>
 		</p>
 	<?php
 	/**

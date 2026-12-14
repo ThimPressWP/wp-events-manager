@@ -346,14 +346,19 @@ if ( ! function_exists( 'is_event_taxonomy' ) ) {
 	}
 }
 
-/**
- * template hook function
- */
-add_filter( 'the_content', 'wpems_the_content' );
-if ( ! function_exists( 'wpems_the_content' ) ) {
+if ( ! function_exists( 'wpems_sanitize_echo_value' ) ) {
 
-	function wpems_the_content( $content ) {
-		return do_shortcode( $content );
+	/**
+	 * Sanitize a request value that is printed back inside page content.
+	 *
+	 * Drops brackets, and "&" so entity-encoded brackets cannot be decoded into a shortcode.
+	 *
+	 * @param mixed $value Unslashed request value.
+	 *
+	 * @return string
+	 */
+	function wpems_sanitize_echo_value( $value ) {
+		return str_replace( array( '[', ']', '&' ), '', sanitize_text_field( $value ) );
 	}
 }
 add_filter( 'the_post', 'wpems_add_property_countdown' );
@@ -1389,46 +1394,25 @@ add_filter( 'the_content', 'wpems_content_filter', 1 );
 if ( ! function_exists( 'wpems_content_filter' ) ) {
 	function wpems_content_filter( $content ) {
 
-		$filter = false;
-
 		if ( ( $login_page_id = wpems_get_page_id( 'login' ) ) && is_page( $login_page_id ) ) {
 			if ( ! preg_match( '/\[wp_event_login\s?(.*)\]/', $content ) ) {
-				$filter  = true;
-				$content = $content . '[wp_event_login]';
+				$content = $content . "\n\n[wp_event_login]";
 			}
 		} elseif ( ( $register_page_id = wpems_get_page_id( 'register' ) ) && is_page( $register_page_id ) ) {
 			if ( ! preg_match( '/\[wp_event_register\s?(.*)\]/', $content ) ) {
-				$filter  = true;
-				$content = $content . '[wp_event_register]';
+				$content = $content . "\n\n[wp_event_register]";
 			}
 		} elseif ( ( $forgot_page_id = wpems_get_page_id( 'forgot_password' ) ) && is_page( $forgot_page_id ) ) {
 			if ( ! preg_match( '/\[wp_event_forgot_password\s?(.*)\]/', $content ) ) {
-				$filter  = true;
-				$content = $content . '[wp_event_forgot_password]';
+				$content = $content . "\n\n[wp_event_forgot_password]";
 			}
 		} elseif ( ( $reset_page_id = wpems_get_page_id( 'reset_password' ) ) && is_page( $reset_page_id ) ) {
 			if ( ! preg_match( '/\[wp_event_reset_password\s?(.*)\]/', $content ) ) {
-				$filter  = true;
-				$content = $content . '[wp_event_reset_password]';
+				$content = $content . "\n\n[wp_event_reset_password]";
 			}
 		} elseif ( ( $account_page_id = wpems_get_page_id( 'account' ) ) && is_page( $account_page_id ) ) {
 			if ( ! preg_match( '/\[wp_event_account\s?(.*)\]/', $content ) ) {
-				$filter  = true;
-				$content = $content . '[wp_event_account]';
-			}
-		}
-
-		if ( $filter ) {
-			$has_filter = false;
-			if ( has_filter( 'the_content', 'wpautop' ) ) {
-				$has_filter = true;
-				remove_filter( 'the_content', 'wpautop' );
-			}
-
-			$content = do_shortcode( $content );
-
-			if ( $has_filter ) {
-				add_filter( 'the_content', 'wpautop' );
+				$content = $content . "\n\n[wp_event_account]";
 			}
 		}
 

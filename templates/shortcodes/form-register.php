@@ -22,7 +22,7 @@ $redirect_to = home_url( isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field(
 
 	<p class="form-row form-required">
 		<label for="user_login"><?php _e( 'Username', 'wp-events-manager' ); ?><span class="required">*</span></label>
-		<input type="text" name="user_login" id="user_login" class="input" value="<?php echo esc_attr( ! empty( $_POST['user_login'] ) ? sanitize_text_field( wp_unslash( $_POST['user_login'] ) ) : '' ); ?>" size="20" />
+		<input type="text" name="user_login" id="user_login" class="input" value="<?php echo esc_attr( ! empty( $_POST['user_login'] ) ? wpems_sanitize_echo_value( wp_unslash( $_POST['user_login'] ) ) : '' ); ?>" size="20" />
 	</p>
 
 	<p class="form-row form-required">
