@@ -21,7 +21,7 @@ class WPEMS_Custom_Post_Types {
 	public function __construct() {
 
 		// register post types
-		add_action( 'after_setup_theme', array( $this, 'register_event_post_type' ) );
+		add_action( 'init', array( $this, 'register_event_post_type' ) );
 		add_action( 'init', array( $this, 'register_booking_post_type' ) );
 
 		// register event category

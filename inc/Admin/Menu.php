@@ -47,14 +47,36 @@ class Menu {
 		 * @var array
 		 */
 		$menus = apply_filters( 'tp_event_admin_menu', $this->_menus );
-		add_menu_page( __( 'Events Manager', 'wp-events-manager' ), __( 'Events Manager', 'wp-events-manager' ), 'manage_options', 'tp-event-setting', null, 'dashicons-calendar-alt', 4 );
-		if ( $menus ) {
+		add_menu_page(
+			__( 'Events Manager', 'wp-events-manager' ),
+			__( 'Events Manager', 'wp-events-manager' ),
+			'manage_options',
+			'tp-event-setting',
+			null,
+			'dashicons-calendar-alt',
+			4
+		);
+		if ( is_array( $menus ) && $menus ) {
 			foreach ( $menus as $menu ) {
 				call_user_func_array( 'add_submenu_page', $menu );
 			}
 		}
-		add_submenu_page( 'tp-event-setting', __( 'WP Event Users', 'wp-events-manager' ), __( 'Users', 'wp-events-manager' ), 'list_users', 'tp-event-users', array( Users::class, 'output' ) );
-		add_submenu_page( 'tp-event-setting', __( 'WP Event Settings', 'wp-events-manager' ), __( 'Settings', 'wp-events-manager' ), 'manage_options', 'tp-event-setting', array( SettingsManager::class, 'output' ) );
+		add_submenu_page(
+			'tp-event-setting',
+			__( 'WP Event Users', 'wp-events-manager' ),
+			__( 'Users', 'wp-events-manager' ),
+			'list_users',
+			'tp-event-users',
+			array( Users::class, 'output' )
+		);
+		add_submenu_page(
+			'tp-event-setting',
+			__( 'WP Event Settings', 'wp-events-manager' ),
+			__( 'Settings', 'wp-events-manager' ),
+			'manage_options',
+			'tp-event-setting',
+			array( SettingsManager::class, 'output' )
+		);
 	}
 
 	/**
